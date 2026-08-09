@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piecewise Functions — Definition, Evaluation &amp; Graphing</title>
+<style>
+  :root {
+    --navy: #0b2545;
+    --teal: #1f7a6c;
+    --teal-dark: #145a4f;
+    --gold: #b8860b;
+    --red: #b3261e;
+    --green: #1b7a2e;
+    --purple: #6a4c93;
+    --lightblue: #eaf3fb;
+    --lightgreen: #eaf6ec;
+    --lightgold: #fff7e6;
+    --lightred: #fdeceb;
+    --border: #d7dee6;
+    --bg: #f7f9fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: #1c1c1c;
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 24px 70px; }
+  header.page-header {
+    background: linear-gradient(135deg, var(--navy), var(--teal-dark));
+    color: white;
+    padding: 34px 24px;
+    text-align: center;
+  }
+  header.page-header h1 { margin: 0 0 6px; font-size: 26px; }
+  header.page-header p { margin: 0; font-size: 15px; opacity: 0.9; }
+
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 26px 0 22px; border-bottom: 3px solid var(--border);
+  }
+  .tab-btn {
+    background: #e9eef3; border: none; border-radius: 8px 8px 0 0;
+    padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--navy);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .tab-btn:hover { background: #dbe6ef; }
+  .tab-btn.active { background: var(--navy); color: white; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  h2.section-title {
+    color: var(--navy); font-size: 22px; border-bottom: 3px solid var(--teal);
+    padding-bottom: 8px; margin-top: 0;
+  }
+  h3.sub-title { color: var(--teal-dark); font-size: 17px; margin-top: 26px; }
+
+  .card {
+    background: white; border: 1px solid var(--border); border-radius: 10px;
+    padding: 22px 24px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .note {
+    background: var(--lightgold); border-left: 4px solid var(--gold);
+    padding: 12px 16px; font-size: 14.5px; margin: 16px 0; border-radius: 4px;
+  }
+  .rule {
+    background: var(--lightblue); border-left: 4px solid var(--navy);
+    padding: 12px 16px; font-size: 15px; margin: 14px 0; border-radius: 4px;
+  }
+
+  .piecewise-def {
+    display: inline-flex; align-items: center; gap: 10px; margin: 16px auto;
+    font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 18px;
+  }
+  .brace { font-size: 60px; font-weight: 300; color: var(--navy); line-height: 1; }
+  .piece-rows { display: flex; flex-direction: column; gap: 6px; }
+  .piece-row { display: flex; gap: 24px; }
+  .piece-row .expr { min-width: 90px; font-weight: 700; color: var(--teal-dark); }
+  .piece-row .cond { color: #555; }
+  .pw-center { text-align: center; }
+
+  .step-box {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: #f7fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin: 12px 0;
+  }
+  .step-num {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--teal); color: white; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-content { flex: 1; font-size: 15px; }
+  .step-content .formula-line { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 16px; margin: 4px 0; }
+
+  .final-answer {
+    background: var(--lightgreen); border: 2px solid var(--teal); border-radius: 8px;
+    padding: 12px 18px; margin-top: 12px; font-family: "Cambria Math", Cambria, Georgia, serif;
+    font-size: 17px; font-weight: 700; color: var(--navy); text-align: center;
+  }
+
+  .eval-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .eval-table th, .eval-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: center; font-size: 14.5px; }
+  .eval-table th { background: var(--navy); color: white; }
+  .eval-table td.val { font-family: "Cambria Math", Cambria, Georgia, serif; font-weight: 700; }
+
+  .worked-example { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 18px 0; background: white; }
+  .worked-example h4 { margin: 0 0 6px; color: var(--navy); }
+
+  .graph-wrap { display: flex; justify-content: center; margin: 18px 0; }
+  svg.plot { background: white; border: 1px solid var(--border); border-radius: 8px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: 13px; margin-top: 8px; }
+  .legend span.swatch { display: inline-block; width: 16px; height: 4px; margin-right: 5px; vertical-align: middle; border-radius: 2px; }
+
+  /* Practice */
+  .practice-item { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 18px 0; background: white; }
+  .practice-item h4 { margin: 0 0 8px; color: var(--navy); font-size: 16px; }
+  .solution-box { display: none; margin-top: 12px; background: var(--lightgreen); border-radius: 8px; padding: 14px 18px; font-size: 14.5px; }
+  .solution-box.shown { display: block; }
+  .solution-box .formula-line { font-family: "Cambria Math", Cambria, Georgia, serif; margin: 4px 0; }
+  .reveal-btn {
+    background: var(--gold); color: white; border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .reveal-btn:hover { background: #9a6f08; }
+
+  /* Quiz */
+  .quiz-question { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 16px 0; background: white; }
+  .quiz-question h4 { margin: 0 0 4px; color: var(--navy); font-size: 15.5px; }
+  .quiz-tag {
+    display: inline-block; background: var(--lightblue); color: var(--navy);
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; letter-spacing: 0.3px;
+  }
+  .quiz-answer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 16px; }
+  .quiz-input {
+    width: 100px; font-size: 15px; padding: 8px 10px; text-align: center;
+    border: 1.5px solid var(--border); border-radius: 6px; font-family: "Cambria Math", Cambria, Georgia, serif;
+  }
+  .quiz-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(31,122,108,0.15); }
+  .mc-group { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 14.5px; }
+  .mc-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .check-btn {
+    background: var(--teal); color: white; border: none; border-radius: 6px;
+    padding: 9px 18px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .check-btn:hover { background: var(--teal-dark); }
+  .feedback { margin-top: 10px; font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 6px; display: none; }
+  .feedback.correct { background: var(--lightgreen); color: var(--green); display: block; }
+  .feedback.incorrect { background: var(--lightred); color: var(--red); display: block; }
+
+  .score-panel {
+    background: linear-gradient(135deg, var(--navy), var(--teal-dark)); color: white;
+    border-radius: 10px; padding: 28px; text-align: center; margin-top: 30px;
+  }
+  .score-panel .big-score { font-size: 40px; font-weight: 800; margin: 8px 0; }
+  .score-panel .action-btn {
+    background: var(--gold); color: white; border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px;
+  }
+  .score-panel .action-btn:hover { background: #9a6f08; }
+
+  footer.page-footer { text-align: center; color: #888; font-size: 12.5px; padding: 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Piecewise Functions</h1>
+  <p>Definition, evaluating piece by piece, and graphing with open &amp; closed endpoints</p>
+</header>
+
+<div class="wrap">
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-def" onclick="switchTab('tab-def')">1. Definition</button>
+    <button class="tab-btn" data-tab="tab-example" onclick="switchTab('tab-example')">2. Worked Examples</button>
+    <button class="tab-btn" data-tab="tab-practice" onclick="switchTab('tab-practice')">3. Practice</button>
+    <button class="tab-btn" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">4. Quiz</button>
+  </div>
+
+  <!-- ============================================================
+       TAB 1: DEFINITION
+       ============================================================ -->
+  <div class="tab-panel active" id="tab-def">
+    <h2 class="section-title">What Is a Piecewise Function?</h2>
+    <div class="card">
+      <p>A <strong>piecewise function</strong> is a function built from two or more sub-functions ("pieces"), where each piece only applies over a specific part of the domain (a specific interval of x-values). Instead of one formula for every x, you choose <em>which</em> formula to use based on <em>where</em> x falls.</p>
+
+      <h3 class="sub-title">Notation</h3>
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>f(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">2x + 1,</span><span class="cond">if x &lt; 0</span></div>
+            <div class="piece-row"><span class="expr">x&sup2;,</span><span class="cond">if 0 &le; x &lt; 3</span></div>
+            <div class="piece-row"><span class="expr">7,</span><span class="cond">if x &ge; 3</span></div>
+          </div>
+        </div>
+      </div>
+      <p>Each row is one <strong>piece</strong>: an expression on the left, and the domain restriction (the condition on x) on the right that tells you when to use it.</p>
+
+      <div class="rule">
+        <strong>Open vs. closed boundaries:</strong> the inequality symbol on each piece tells you whether the boundary point is <em>included</em> in that piece.
+        <ul>
+          <li><strong>&le; or &ge;</strong> (with the line underneath) &rarr; the boundary point <em>is</em> included &rarr; drawn as a <strong>closed (filled) circle</strong> on the graph.</li>
+          <li><strong>&lt; or &gt;</strong> (strict) &rarr; the boundary point is <em>not</em> included &rarr; drawn as an <strong>open (unfilled) circle</strong> on the graph.</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-title">How to Evaluate a Piecewise Function</h3>
+      <div class="step-box"><div class="step-num">1</div><div class="step-content">Look at the x-value you're plugging in.</div></div>
+      <div class="step-box"><div class="step-num">2</div><div class="step-content">Find which condition that x-value satisfies &mdash; that tells you which piece (row) to use.</div></div>
+      <div class="step-box"><div class="step-num">3</div><div class="step-content">Substitute x into <em>only that piece's</em> expression and simplify. Ignore the other pieces completely.</div></div>
+
+      <h3 class="sub-title">How to Graph a Piecewise Function</h3>
+      <div class="step-box"><div class="step-num">1</div><div class="step-content">Graph each piece <em>only</em> over its own domain restriction &mdash; like graphing several separate little functions side by side.</div></div>
+      <div class="step-box"><div class="step-num">2</div><div class="step-content">At every boundary x-value, check both pieces that meet there. Draw a closed dot for the piece whose inequality includes that x-value, and an open circle for the piece whose inequality excludes it.</div></div>
+      <div class="step-box"><div class="step-num">3</div><div class="step-content">If the two pieces meet at the <em>same</em> y-value at a boundary, the graph is connected there (no jump). If they meet at <em>different</em> y-values, there's a jump discontinuity.</div></div>
+
+      <div class="note"><strong>Tip:</strong> a piecewise function is still a function &mdash; for every x-value, exactly one piece applies. The domain restrictions should never overlap and should never leave a gap (unless the problem intentionally restricts the overall domain).</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TAB 2: WORKED EXAMPLES
+       ============================================================ -->
+  <div class="tab-panel" id="tab-example">
+    <h2 class="section-title">Worked Examples</h2>
+
+    <div class="worked-example">
+      <h4>Example A &mdash; A Piecewise Function with a Jump</h4>
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>f(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">&minus;x + 2,</span><span class="cond">if x &lt; 1</span></div>
+            <div class="piece-row"><span class="expr">3,</span><span class="cond">if 1 &le; x &le; 4</span></div>
+            <div class="piece-row"><span class="expr">x &minus; 2,</span><span class="cond">if x &gt; 4</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Evaluating f(x)</h3>
+      <table class="eval-table">
+        <tr><th>x-value</th><th>Which piece applies?</th><th>Substitute</th><th>Result</th></tr>
+        <tr><td>x = &minus;3</td><td>x &lt; 1 &rarr; use &minus;x + 2</td><td>&minus;(&minus;3) + 2</td><td class="val">f(&minus;3) = 5</td></tr>
+        <tr><td>x = 1</td><td>1 &le; x &le; 4 &rarr; use 3</td><td>(constant)</td><td class="val">f(1) = 3</td></tr>
+        <tr><td>x = 4</td><td>1 &le; x &le; 4 &rarr; use 3</td><td>(constant)</td><td class="val">f(4) = 3</td></tr>
+        <tr><td>x = 6</td><td>x &gt; 4 &rarr; use x &minus; 2</td><td>6 &minus; 2</td><td class="val">f(6) = 4</td></tr>
+      </table>
+      <div class="note">Notice x = 1 and x = 4 both fall under the <em>middle</em> piece (1 &le; x &le; 4 includes both endpoints), so both evaluate to exactly 3.</div>
+
+      <h3 class="sub-title">Graphing f(x)</h3>
+      <p>Piece 1 (&minus;x+2) is graphed only for x &lt; 1 &mdash; open circle at x = 1. Piece 2 (y=3) is graphed only from x = 1 to x = 4 &mdash; closed circles at <em>both</em> ends. Piece 3 (x&minus;2) is graphed only for x &gt; 4 &mdash; open circle at x = 4.</p>
+      <div class="graph-wrap"><svg id="graphA" class="plot" viewBox="0 0 500 500" width="440" height="440"></svg></div>
+      <div class="legend">
+        <span><span class="swatch" style="background:#2a6f97;"></span>&minus;x + 2 (x &lt; 1)</span>
+        <span><span class="swatch" style="background:#1b7a2e;"></span>3 (1 &le; x &le; 4)</span>
+        <span><span class="swatch" style="background:#b3261e;"></span>x &minus; 2 (x &gt; 4)</span>
+      </div>
+      <div class="note"><strong>Look at x = 1:</strong> piece 1 approaches (1, 1) but that point is <em>open</em> (excluded). Piece 2 starts at (1, 3), <em>closed</em> (included). Since 1 &ne; 3, there's a <strong>jump discontinuity</strong> at x = 1. The same thing happens at x = 4, jumping from 3 (closed) down to 2 (open).</div>
+    </div>
+
+    <div class="worked-example">
+      <h4>Example B &mdash; A Piecewise Function That's Continuous</h4>
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>g(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">&minus;2x,</span><span class="cond">if x &lt; 0</span></div>
+            <div class="piece-row"><span class="expr">3x,</span><span class="cond">if x &ge; 0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Evaluating g(x)</h3>
+      <table class="eval-table">
+        <tr><th>x-value</th><th>Which piece applies?</th><th>Substitute</th><th>Result</th></tr>
+        <tr><td>x = &minus;2</td><td>x &lt; 0 &rarr; use &minus;2x</td><td>&minus;2(&minus;2)</td><td class="val">g(&minus;2) = 4</td></tr>
+        <tr><td>x = 0</td><td>x &ge; 0 &rarr; use 3x</td><td>3(0)</td><td class="val">g(0) = 0</td></tr>
+        <tr><td>x = 3</td><td>x &ge; 0 &rarr; use 3x</td><td>3(3)</td><td class="val">g(3) = 9</td></tr>
+      </table>
+
+      <h3 class="sub-title">Graphing g(x)</h3>
+      <p>Piece 1 (&minus;2x) is graphed only for x &lt; 0 &mdash; open circle at x = 0. Piece 2 (3x) is graphed only for x &ge; 0 &mdash; closed circle at x = 0.</p>
+      <div class="graph-wrap"><svg id="graphB" class="plot" viewBox="0 0 500 500" width="440" height="440"></svg></div>
+      <div class="legend">
+        <span><span class="swatch" style="background:#2a6f97;"></span>&minus;2x (x &lt; 0)</span>
+        <span><span class="swatch" style="background:#1b7a2e;"></span>3x (x &ge; 0)</span>
+      </div>
+      <div class="note"><strong>Look at x = 0:</strong> piece 1 approaches (0, 0), open. Piece 2 starts at (0, 0), closed. Since <em>both</em> pieces meet at the exact same point (0, 0), the open circle sits right on top of the closed circle &mdash; the graph is <strong>continuous</strong> there, with no visible jump or break.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TAB 3: PRACTICE (UNGRADED)
+       ============================================================ -->
+  <div class="tab-panel" id="tab-practice">
+    <h2 class="section-title">Practice (Self-Check, Not Graded)</h2>
+    <p>Evaluate on paper, then click <strong>Reveal Solution</strong> to check your work.</p>
+
+    <div class="practice-item">
+      <h4>Practice 1</h4>
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>f(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">2x + 3,</span><span class="cond">if x &lt; 1</span></div>
+            <div class="piece-row"><span class="expr">x&sup2; &minus; 1,</span><span class="cond">if x &ge; 1</span></div>
+          </div>
+        </div>
+      </div>
+      <p>Find f(&minus;2), f(1), and f(4).</p>
+      <button class="reveal-btn" onclick="toggleSolution('psol1')">Reveal Solution</button>
+      <div class="solution-box" id="psol1">
+        <div class="formula-line">f(&minus;2): x &lt; 1 &rarr; 2(&minus;2)+3 = <strong>&minus;1</strong></div>
+        <div class="formula-line">f(1): x &ge; 1 &rarr; 1&sup2;&minus;1 = <strong>0</strong></div>
+        <div class="formula-line">f(4): x &ge; 1 &rarr; 4&sup2;&minus;1 = <strong>15</strong></div>
+      </div>
+    </div>
+
+    <div class="practice-item">
+      <h4>Practice 2</h4>
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>f(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">5,</span><span class="cond">if x &le; &minus;3</span></div>
+            <div class="piece-row"><span class="expr">&minus;x,</span><span class="cond">if &minus;3 &lt; x &lt; 2</span></div>
+            <div class="piece-row"><span class="expr">3x &minus; 4,</span><span class="cond">if x &ge; 2</span></div>
+          </div>
+        </div>
+      </div>
+      <p>Find f(&minus;4), f(0), and f(2).</p>
+      <button class="reveal-btn" onclick="toggleSolution('psol2')">Reveal Solution</button>
+      <div class="solution-box" id="psol2">
+        <div class="formula-line">f(&minus;4): x &le; &minus;3 &rarr; <strong>5</strong></div>
+        <div class="formula-line">f(0): &minus;3 &lt; x &lt; 2 &rarr; &minus;(0) = <strong>0</strong></div>
+        <div class="formula-line">f(2): x &ge; 2 &rarr; 3(2)&minus;4 = <strong>2</strong></div>
+      </div>
+    </div>
+
+    <div class="practice-item">
+      <h4>Practice 3 &mdash; Graphing Practice</h4>
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>f(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">x + 1,</span><span class="cond">if x &lt; 0</span></div>
+            <div class="piece-row"><span class="expr">&minus;x + 1,</span><span class="cond">if x &ge; 0</span></div>
+          </div>
+        </div>
+      </div>
+      <p>Describe what each piece looks like, what happens at the boundary x = 0, and whether the graph is continuous there.</p>
+      <button class="reveal-btn" onclick="toggleSolution('psol3')">Reveal Solution</button>
+      <div class="solution-box" id="psol3">
+        <div class="formula-line">Piece 1 (x+1) is a line with slope 1, graphed only for x &lt; 0. As x &rarr; 0 from the left, it approaches (0, 1) &mdash; open circle.</div>
+        <div class="formula-line">Piece 2 (&minus;x+1) is a line with slope &minus;1, graphed only for x &ge; 0. At x = 0, it equals 1 &mdash; closed circle at (0, 1).</div>
+        <div class="formula-line">Both pieces meet at exactly (0, 1), so the open circle sits on top of the closed circle &mdash; <strong>the graph is continuous</strong>, forming an upside-down "V" shape (this is actually the function 1 &minus; |x|).</div>
+      </div>
+    </div>
+
+    <div class="practice-item">
+      <h4>Practice 4 &mdash; Finding a Jump</h4>
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>f(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">x &minus; 2,</span><span class="cond">if x &lt; 2</span></div>
+            <div class="piece-row"><span class="expr">x + 1,</span><span class="cond">if x &ge; 2</span></div>
+          </div>
+        </div>
+      </div>
+      <p>Find f(0), f(2), and f(5). Then determine whether there's a jump discontinuity at x = 2.</p>
+      <button class="reveal-btn" onclick="toggleSolution('psol4')">Reveal Solution</button>
+      <div class="solution-box" id="psol4">
+        <div class="formula-line">f(0): x &lt; 2 &rarr; 0&minus;2 = <strong>&minus;2</strong></div>
+        <div class="formula-line">f(2): x &ge; 2 &rarr; 2+1 = <strong>3</strong></div>
+        <div class="formula-line">f(5): x &ge; 2 &rarr; 5+1 = <strong>6</strong></div>
+        <div class="formula-line">At x = 2: piece 1 approaches (2, 0), open. Piece 2 starts at (2, 3), closed. Since 0 &ne; 3, <strong>yes, there is a jump discontinuity</strong> at x = 2.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TAB 4: QUIZ (SCORED)
+       ============================================================ -->
+  <div class="tab-panel" id="tab-quiz">
+    <h2 class="section-title">Quiz &mdash; 10 Questions</h2>
+    <p>Use the two piecewise functions below to answer all 10 questions. Click <strong>Check Answer</strong> for each, then <strong>Calculate My Score</strong> when finished.</p>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div class="pw-center">
+        <div class="piecewise-def">
+          <span>g(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">x + 5,</span><span class="cond">if x &lt; &minus;2</span></div>
+            <div class="piece-row"><span class="expr">2x &minus; 1,</span><span class="cond">if &minus;2 &le; x &lt; 3</span></div>
+            <div class="piece-row"><span class="expr">10,</span><span class="cond">if x &ge; 3</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pw-center" style="margin-top:18px;">
+        <div class="piecewise-def">
+          <span>h(x) =</span>
+          <span class="brace">{</span>
+          <div class="piece-rows">
+            <div class="piece-row"><span class="expr">x&sup2;,</span><span class="cond">if x &le; 0</span></div>
+            <div class="piece-row"><span class="expr">3x,</span><span class="cond">if x &gt; 0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="score-panel">
+      <div style="font-size:14px; opacity:0.85; text-transform:uppercase; letter-spacing:0.5px;">Your Results</div>
+      <div class="big-score" id="final-score-display">— / 10</div>
+      <div id="final-score-message" style="font-size:15px;"></div>
+      <button class="action-btn" onclick="calculateScore()">Calculate My Score</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="page-footer">
+  Piecewise Functions &middot; Definition, Evaluation &amp; Graphing &middot; Interactive Lesson
+</footer>
+
+<script>
+/* ============================================================
+   TAB SWITCHING
+   ============================================================ */
+function switchTab(id) {
+  var panels = document.querySelectorAll(".tab-panel");
+  for (var i = 0; i < panels.length; i++) { panels[i].classList.remove("active"); }
+  var btns = document.querySelectorAll(".tab-btn");
+  for (var j = 0; j < btns.length; j++) { btns[j].classList.remove("active"); }
+  document.getElementById(id).classList.add("active");
+  document.querySelector('.tab-btn[data-tab="' + id + '"]').classList.add("active");
+}
+
+/* ============================================================
+   PRACTICE REVEAL TOGGLES
+   ============================================================ */
+function toggleSolution(id) {
+  document.getElementById(id).classList.toggle("shown");
+}
+
+/* ============================================================
+   SVG GRAPH HELPERS
+   ============================================================ */
+function svgEl(tag, attrs) {
+  var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (var k in attrs) { el.setAttribute(k, attrs[k]); }
+  return el;
+}
+
+function drawGrid(svg, xMin, xMax, yMin, yMax, toPx) {
+  svg.innerHTML = "";
+  for (var xu = Math.ceil(xMin); xu <= xMax; xu++) {
+    var isZero = (xu === 0);
+    var p1 = toPx(xu, yMin), p2 = toPx(xu, yMax);
+    svg.appendChild(svgEl("line", { x1: p1.px, y1: p1.py, x2: p2.px, y2: p2.py, stroke: isZero ? "#0b2545" : "#e8edf2", "stroke-width": isZero ? 2 : 0.8 }));
+  }
+  for (var yu = Math.ceil(yMin); yu <= yMax; yu++) {
+    var isZeroY = (yu === 0);
+    var q1 = toPx(xMin, yu), q2 = toPx(xMax, yu);
+    svg.appendChild(svgEl("line", { x1: q1.px, y1: q1.py, x2: q2.px, y2: q2.py, stroke: isZeroY ? "#0b2545" : "#e8edf2", "stroke-width": isZeroY ? 2 : 0.8 }));
+  }
+  // tick labels every 2 units on x, every 2 units on y
+  for (var tx = Math.ceil(xMin / 2) * 2; tx <= xMax; tx += 2) {
+    if (tx === 0) continue;
+    var tp = toPx(tx, 0);
+    var lbl = svgEl("text", { x: tp.px, y: tp.py + 14, "font-size": "10", fill: "#555", "text-anchor": "middle" });
+    lbl.textContent = tx;
+    svg.appendChild(lbl);
+  }
+  for (var ty = Math.ceil(yMin / 2) * 2; ty <= yMax; ty += 2) {
+    if (ty === 0) continue;
+    var tp2 = toPx(0, ty);
+    var lbl2 = svgEl("text", { x: tp2.px - 6, y: tp2.py + 3, "font-size": "10", fill: "#555", "text-anchor": "end" });
+    lbl2.textContent = ty;
+    svg.appendChild(lbl2);
+  }
+  var origin = toPx(0, 0);
+  var olbl = svgEl("text", { x: origin.px - 6, y: origin.py + 14, "font-size": "10", fill: "#555", "text-anchor": "end" });
+  olbl.textContent = "0";
+  svg.appendChild(olbl);
+}
+
+function drawSegment(svg, x1, y1, x2, y2, color, toPx) {
+  var p1 = toPx(x1, y1), p2 = toPx(x2, y2);
+  svg.appendChild(svgEl("line", { x1: p1.px, y1: p1.py, x2: p2.px, y2: p2.py, stroke: color, "stroke-width": 3 }));
+}
+
+function drawCircle(svg, x, y, color, filled, toPx) {
+  var p = toPx(x, y);
+  svg.appendChild(svgEl("circle", { cx: p.px, cy: p.py, r: 6, fill: filled ? color : "white", stroke: color, "stroke-width": 2.5 }));
+}
+
+function drawArrow(svg, x, y, dx, dy, color, toPx) {
+  var p1 = toPx(x, y);
+  var p2 = toPx(x + dx, y + dy);
+  var angle = Math.atan2(p2.py - p1.py, p2.px - p1.px);
+  var size = 8;
+  var ax1 = p2.px - size * Math.cos(angle - Math.PI / 6);
+  var ay1 = p2.py - size * Math.sin(angle - Math.PI / 6);
+  var ax2 = p2.px - size * Math.cos(angle + Math.PI / 6);
+  var ay2 = p2.py - size * Math.sin(angle + Math.PI / 6);
+  svg.appendChild(svgEl("polygon", { points: p2.px + "," + p2.py + " " + ax1 + "," + ay1 + " " + ax2 + "," + ay2, fill: color }));
+}
+
+/* ============================================================
+   GRAPH A:  f(x) = { -x+2 if x<1 ; 3 if 1<=x<=4 ; x-2 if x>4 }
+   Range: x [-6,8], y [-6,8]
+   ============================================================ */
+(function renderGraphA() {
+  var svg = document.getElementById("graphA");
+  var xMin = -6, xMax = 8, yMin = -6, yMax = 8;
+  var VB = 500;
+  function toPx(x, y) {
+    return { px: (x - xMin) / (xMax - xMin) * VB, py: VB - (y - yMin) / (yMax - yMin) * VB };
+  }
+  drawGrid(svg, xMin, xMax, yMin, yMax, toPx);
+
+  // Piece 1: -x+2 for x < 1  (from x=-6 to x=1, open at x=1)
+  drawSegment(svg, -6, 8, 1, 1, "#2a6f97", toPx);
+  drawArrow(svg, -5.7, 7.7, -0.3, 0.3, "#2a6f97", toPx);
+  drawCircle(svg, 1, 1, "#2a6f97", false, toPx);
+
+  // Piece 2: y=3 for 1<=x<=4 (closed both ends)
+  drawSegment(svg, 1, 3, 4, 3, "#1b7a2e", toPx);
+  drawCircle(svg, 1, 3, "#1b7a2e", true, toPx);
+  drawCircle(svg, 4, 3, "#1b7a2e", true, toPx);
+
+  // Piece 3: x-2 for x>4 (open at x=4, arrow continuing to x=8)
+  drawSegment(svg, 4, 2, 8, 6, "#b3261e", toPx);
+  drawArrow(svg, 7.7, 5.7, 0.3, 0.3, "#b3261e", toPx);
+  drawCircle(svg, 4, 2, "#b3261e", false, toPx);
+})();
+
+/* ============================================================
+   GRAPH B:  g(x) = { -2x if x<0 ; 3x if x>=0 }
+   Range: x [-4,4], y [-2,12]
+   ============================================================ */
+(function renderGraphB() {
+  var svg = document.getElementById("graphB");
+  var xMin = -4, xMax = 4, yMin = -2, yMax = 12;
+  var VB = 500;
+  function toPx(x, y) {
+    return { px: (x - xMin) / (xMax - xMin) * VB, py: VB - (y - yMin) / (yMax - yMin) * VB };
+  }
+  drawGrid(svg, xMin, xMax, yMin, yMax, toPx);
+
+  // Piece 1: -2x for x<0 (from x=-4 to x=0, open at x=0)
+  drawSegment(svg, -4, 8, 0, 0, "#2a6f97", toPx);
+  drawArrow(svg, -3.7, 7.4, -0.3, 0.6, "#2a6f97", toPx);
+  drawCircle(svg, 0, 0, "#2a6f97", false, toPx);
+
+  // Piece 2: 3x for x>=0 (closed at x=0, arrow continuing to x=4)
+  drawSegment(svg, 0, 0, 4, 12, "#1b7a2e", toPx);
+  drawArrow(svg, 3.7, 11.1, 0.3, 0.9, "#1b7a2e", toPx);
+  drawCircle(svg, 0, 0, "#1b7a2e", true, toPx);
+})();
+
+/* ============================================================
+   QUIZ (10 QUESTIONS)
+   ============================================================ */
+var quizData = [
+  { tag: "Evaluate g(x)", prob: "g(&minus;5) = ?", answer: 0, type: "num" },
+  { tag: "Evaluate g(x)", prob: "g(&minus;2) = ?", answer: -5, type: "num" },
+  { tag: "Evaluate g(x)", prob: "g(1) = ?", answer: 1, type: "num" },
+  { tag: "Evaluate g(x)", prob: "g(3) = ?", answer: 10, type: "num" },
+  { tag: "Evaluate g(x)", prob: "g(8) = ?", answer: 10, type: "num" },
+  { tag: "Evaluate h(x)", prob: "h(&minus;3) = ?", answer: 9, type: "num" },
+  { tag: "Evaluate h(x)", prob: "h(0) = ?", answer: 0, type: "num" },
+  { tag: "Evaluate h(x)", prob: "h(4) = ?", answer: 12, type: "num" },
+  { tag: "Conceptual", prob: "Is there a jump discontinuity in g(x) at x = &minus;2?", answer: "yes", type: "mc" },
+  { tag: "Conceptual", prob: "Is there a jump discontinuity in h(x) at x = 0?", answer: "no", type: "mc" }
+];
+var quizScores = {};
+
+function buildQuizTab() {
+  var container = document.getElementById("quiz-container");
+  for (var idx = 0; idx < quizData.length; idx++) {
+    (function (idx) {
+      var q = quizData[idx];
+      quizScores[idx] = false;
+      var div = document.createElement("div");
+      div.className = "quiz-question";
+      var innerHtml =
+        '<span class="quiz-tag">' + q.tag + '</span>' +
+        '<h4>Question ' + (idx + 1) + '</h4>' +
+        '<div class="quiz-answer-row"><span>' + q.prob + '</span>';
+      if (q.type === "num") {
+        innerHtml += '<input type="text" class="quiz-input" id="quiz-input-' + idx + '">';
+      } else {
+        innerHtml += '<span class="mc-group">' +
+          '<label><input type="radio" name="quiz-mc-' + idx + '" value="yes"> Yes</label>' +
+          '<label><input type="radio" name="quiz-mc-' + idx + '" value="no"> No</label>' +
+          '</span>';
+      }
+      innerHtml += '<button class="check-btn" onclick="checkQuizAnswer(' + idx + ')">Check Answer</button></div>' +
+        '<div class="feedback" id="quiz-fb-' + idx + '"></div>';
+      div.innerHTML = innerHtml;
+      container.appendChild(div);
+    })(idx);
+  }
+}
+
+function checkQuizAnswer(idx) {
+  var q = quizData[idx];
+  var isCorrect = false;
+  if (q.type === "num") {
+    var val = document.getElementById('quiz-input-' + idx).value;
+    var num = parseFloat(val);
+    isCorrect = !isNaN(num) && Math.abs(num - q.answer) < 0.01;
+  } else {
+    var selected = document.querySelector('input[name="quiz-mc-' + idx + '"]:checked');
+    isCorrect = selected && selected.value === q.answer;
+  }
+
+  var fb = document.getElementById('quiz-fb-' + idx);
+  if (isCorrect) {
+    fb.className = "feedback correct";
+    fb.innerHTML = "&#10003; Correct!";
+    quizScores[idx] = true;
+  } else {
+    fb.className = "feedback incorrect";
+    fb.innerHTML = "&#10007; Not quite. Check which piece applies and try again.";
+    quizScores[idx] = false;
+  }
+}
+
+function calculateScore() {
+  var total = quizData.length;
+  var score = 0;
+  var keys = Object.keys(quizScores);
+  for (var k = 0; k < keys.length; k++) { if (quizScores[keys[k]]) score++; }
+  document.getElementById("final-score-display").textContent = score + " / " + total;
+
+  var msg;
+  var pct = (score / total) * 100;
+  if (pct === 100) msg = "Outstanding! You've mastered piecewise functions.";
+  else if (pct >= 80) msg = "Great work! Review the one you missed and try again.";
+  else if (pct >= 60) msg = "Good effort. Revisit the Worked Examples tab, then try the missed questions again.";
+  else msg = "Keep practicing! Go back to the Definition and Worked Examples tabs, then retry each question.";
+  document.getElementById("final-score-message").textContent = msg;
+}
+
+buildQuizTab();
+</script>
+
+</body>
+</html>
